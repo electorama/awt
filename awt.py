@@ -19,7 +19,6 @@ from abiflib import (
     html_score_and_star as abiflib_html_score_and_star,
     ABIFVotelineException,
     full_copecount_from_abifmodel,
-    copecount_diagram,
     IRV_dict_from_jabmod,
     get_IRV_report,
     FPTP_result_from_abifmodel,
@@ -51,6 +50,7 @@ from cache_awt import (
     DEFAULT_REQUEST_LOG_DB,
 )
 import conduits
+from conduits import PairwiseDiagramUnavailable, copecount_diagram
 from src.server_util import RouteProfiler
 from dotenv import load_dotenv
 from flask import Flask, render_template, request, redirect, send_from_directory, url_for, Response
@@ -609,6 +609,17 @@ class WebEnv:
             WebEnv.__env['environ'] = os.environ
         else:
             WebEnv.__env['statusStr'] = ""
+
+
+@app.errorhandler(PairwiseDiagramUnavailable)
+def handle_pairwise_diagram_unavailable(exc):
+    WebEnv.sync_web_env()
+    return render_template(
+        'not-found.html',
+        msgs={'pagetitle': 'Pairwise diagram unavailable'},
+        webenv=WebEnv.wenvDict(),
+        graphviz_missing=str(exc),
+    ), 503, {'Cache-Control': 'no-store'}
 
 
 def abif_catalog_init(extra_dirs=None,

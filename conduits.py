@@ -5,7 +5,7 @@ from abiflib import (
     html_score_and_star,
     ABIFVotelineException,
     full_copecount_from_abifmodel,
-    copecount_diagram,
+    copecount_diagram as abiflib_copecount_diagram,
     IRV_dict_from_jabmod,
     get_IRV_report,
     FPTP_result_from_abifmodel,
@@ -24,6 +24,24 @@ from html_util import generate_candidate_colors
 
 from dataclasses import dataclass, field
 from typing import Dict, Any
+
+
+class PairwiseDiagramUnavailable(Exception):
+    """A required Graphviz component is unavailable."""
+
+
+def copecount_diagram(copecount, outformat='svg'):
+    try:
+        from graphviz import ExecutableNotFound
+    except ModuleNotFoundError as exc:
+        if exc.name != 'graphviz':
+            raise
+        raise PairwiseDiagramUnavailable('python-package') from exc
+
+    try:
+        return abiflib_copecount_diagram(copecount, outformat=outformat)
+    except ExecutableNotFound as exc:
+        raise PairwiseDiagramUnavailable('dot-executable') from exc
 
 
 def _cached_result(abif_hash, method_name, params, compute_fn):

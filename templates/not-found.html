@@ -8,6 +8,18 @@
   from the <code>abiftool</code> checkout to fetch the election data, then
   reload this page.</p>
 <p><a href="{{ url_for('browse_elections') }}">Back to browsing elections</a></p>
+{% elif graphviz_missing %}
+<h1>Pairwise diagram unavailable</h1>
+{% if graphviz_missing == 'python-package' %}
+<p>The server needs the Graphviz Python package to draw the pairwise diagram.
+  If you run this server, install it in AWT’s Python environment with
+  <code>python -m pip install graphviz</code>.</p>
+{% else %}
+<p>The server needs the Graphviz <code>dot</code> executable to draw the pairwise diagram.
+  If you run this server, install Graphviz with your system package manager
+  and make sure <code>dot</code> is on the server’s <code>PATH</code>.</p>
+{% endif %}
+<p><a href="{{ url_for('browse_elections') }}">Back to browsing elections</a></p>
 {% else %}
 {{msgs.lede}} Try <a href="/">the homepage of this website</a>.
 {% endif %}
