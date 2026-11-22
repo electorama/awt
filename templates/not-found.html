@@ -1,4 +1,14 @@
 {% extends "base.html" %}
 {% block content %}
+{% if missing_election_file %}
+<h1>Election data unavailable</h1>
+<p>{{ msgs.pagetitle }} is listed in the catalog, but its ballot file
+  <code>{{ missing_election_file }}</code> is missing from this server.</p>
+<p>If you run this server, run <code>python fetchmgr.py fetchspecs/*</code>
+  from the <code>abiftool</code> checkout to fetch the election data, then
+  reload this page.</p>
+<p><a href="{{ url_for('browse_elections') }}">Back to browsing elections</a></p>
+{% else %}
 {{msgs.lede}} Try <a href="/">the homepage of this website</a>.
+{% endif %}
 {% endblock content %}

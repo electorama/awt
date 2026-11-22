@@ -652,6 +652,7 @@ def build_election_list():
             except Exception:
                 pass
             retval[i]['text'] = f'NOT FOUND: {f["filename"]}\n'
+            retval[i]['data_missing'] = True
         retval[i]['taglist'] = []
         if type(retval[i].get('tags')) is str:
             for t in re.split('[ ,]+', retval[i]['tags']):
@@ -1036,7 +1037,9 @@ def get_by_id(identifier, resulttype=None):
         return redirect(url_for(request.endpoint, identifier=identifier, resulttype=resulttype, **args))
     # Only cache normal GET requests
 
-    @cache.cached(timeout=AWT_DEFAULT_CACHE_TIMEOUT, query_string=True)
+    @cache.cached(timeout=AWT_DEFAULT_CACHE_TIMEOUT, query_string=True,
+                  response_filter=lambda response: not (
+                      isinstance(response, tuple) and response[1] == 503))
     def cached_get_by_id(identifier, resulttype=None):
         webenv = WebEnv.wenvDict()
         debug_intro = webenv.get('debugIntro') or ""
@@ -1089,6 +1092,14 @@ def get_by_id(identifier, resulttype=None):
                                        ), 404
 
             profiler.debug_checkpoint("00003", "get_by_id() file entry resolved")
+            if fileentry.get('data_missing'):
+                profiler.log("election data missing", status=503)
+                msgs['pagetitle'] = fileentry['title']
+                return render_template(
+                    'not-found.html', msgs=msgs, webenv=webenv,
+                    missing_election_file=fileentry['filename']
+                ), 503, {'Cache-Control': 'no-store'}
+
             msgs['pagetitle'] = f"{webenv['statusStr']}{fileentry['title']}"
             msgs['lede'] = (
                 f"Below is the ABIF from the \"{fileentry['id']}\" election"
@@ -1448,6 +1459,9 @@ def get_by_id(identifier, resulttype=None):
         fileentry = get_fileentry_from_election_list(identifier, election_list)
         if not fileentry:
             return {"error": f"Election not found: {identifier}"}, 404
+        if fileentry.get('data_missing'):
+            return {"error": "Election data is unavailable",
+                    "filename": fileentry['filename']}, 503, {'Cache-Control': 'no-store'}
 
         jabmod = convert_abif_to_jabmod(fileentry['text'], cleanws=True)
         resblob = get_complete_resblob_for_linkpreview(jabmod)
