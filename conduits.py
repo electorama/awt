@@ -388,8 +388,10 @@ class ResultConduit:
         self.resblob['copewinners'] = copewinners
         self.resblob['copewinnerstring'] = cwstring
         self.resblob['is_copeland_tie'] = len(copewinners) > 1
-        self.resblob['dotsvg_html'] = copecount_diagram(
-            copecount, outformat='svg')
+        try:
+            self.resblob['dotsvg_html'] = copecount_diagram(copecount)
+        except PairwiseDiagramUnavailable as exc:
+            self.resblob['diagram_error'] = str(exc)
         self.resblob['pairwise_dict'] = pairwise_matrix
 
         # Extract notices from original pairwise result (for cycles/ties)

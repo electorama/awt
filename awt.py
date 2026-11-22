@@ -1046,11 +1046,10 @@ def get_by_id(identifier, resulttype=None):
         # Use --cache-purge to clear all result cache entries
         # Redirect to same URL without ?action=purge
         return redirect(url_for(request.endpoint, identifier=identifier, resulttype=resulttype, **args))
-    # Only cache normal GET requests
+    # Responses with a third tuple item carry no-store headers.
 
     @cache.cached(timeout=AWT_DEFAULT_CACHE_TIMEOUT, query_string=True,
-                  response_filter=lambda response: not (
-                      isinstance(response, tuple) and response[1] == 503))
+                  response_filter=lambda response: len(response) == 2)
     def cached_get_by_id(identifier, resulttype=None):
         webenv = WebEnv.wenvDict()
         debug_intro = webenv.get('debugIntro') or ""
@@ -1275,7 +1274,6 @@ def get_by_id(identifier, resulttype=None):
                     resblob_local['copewinnerstring'] = ", ".join(copewinners_local)
                     resblob_local['is_copeland_tie'] = len(copewinners_local) > 1
 
-                    resblob_local['dotsvg_html'] = copecount_diagram(copecount_local, outformat='svg')
                     resblob_local['pairwise_dict'] = pairwise_dict_local
                     resblob_local['pairwise_html'] = jinja_pairwise_snippet(
                         jabmod,
@@ -1422,6 +1420,7 @@ def get_by_id(identifier, resulttype=None):
                                        copewinnerstring=resblob.get('copewinnerstring', ''),
                                        copewinners=resblob.get('copewinners', []),
                                        dotsvg_html=resblob.get('dotsvg_html', ''),
+                                       diagram_error=resblob.get('diagram_error'),
                                        error_html=resblob.get('error_html'),
                                        IRV_dict=resblob.get('IRV_dict', {}),
                                        IRV_text=resblob.get('IRV_text', ''),
@@ -1455,6 +1454,8 @@ def get_by_id(identifier, resulttype=None):
                 _render_results,
                 log_fields={'function': 'flask.render_template'}
             )
+            if resblob.get('diagram_error'):
+                return rendered_response, 200, {'Cache-Control': 'no-store'}
             return rendered_response, 200
         finally:
             profiler.finalize()
@@ -1512,6 +1513,7 @@ def awt_post():
     pairwise_dict = None
     pairwise_html = None
     dotsvg_html = None
+    diagram_error = None
     STAR_html = None
     scorestardict = None
     IRV_dict = None
@@ -1544,7 +1546,10 @@ def awt_post():
             debug_output += "\ncopewinnerstring\n"
             debug_output += copewinnerstring
             debug_output += "\n"
-            dotsvg_html = copecount_diagram(copecount, outformat='svg')
+            try:
+                dotsvg_html = copecount_diagram(copecount)
+            except PairwiseDiagramUnavailable as exc:
+                diagram_error = str(exc)
         else:
             copewinnerstring = None
 
@@ -1695,6 +1700,7 @@ def awt_post():
                            pairwise_html=pairwise_html,
                            pairwise_summary_html=pairwise_summary_html if 'pairwise_summary_html' in locals() else '',
                            dotsvg_html=dotsvg_html,
+                           diagram_error=diagram_error,
                            result_types=rtypelist,
                            STAR_html=STAR_html,
                            approval_result=resblob.get('approval_result', {}),

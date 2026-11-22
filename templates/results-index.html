@@ -310,8 +310,19 @@ and can be edited in the field above.</p>
 
     {# (accordion already rendered directly under notices above) #}
 
-    {% if 'dot' in result_types and dotsvg_html %}
+    {% if 'dot' in result_types and (dotsvg_html or diagram_error) %}
       <h4><a name="dot"></a>Pairwise tournament (Copeland ordered)</h4>
+      {% if diagram_error %}
+      <p>Pairwise diagram unavailable.
+        {% if diagram_error == 'python-package' %}
+        If you run this server, install the Graphviz Python package in AWT’s
+        environment with <code>python -m pip install graphviz</code>.
+        {% else %}
+        If you run this server, install Graphviz with your system package manager
+        and make sure <code>dot</code> is on the server’s <code>PATH</code>.
+        {% endif %}
+      </p>
+      {% else %}
       {% if abif_id %}
       {% set dot_pathpart="/id/" + abif_id + "/pairwise#dot" %}
       {% set dot_abslink=webenv.base_url + dot_pathpart %}
@@ -324,6 +335,7 @@ and can be edited in the field above.</p>
       <p><a href="/id/{{abif_id}}/dot/svg">{{ dotsvg_html | safe }}</a></p>
       {% else %}
       <p>{{ dotsvg_html | safe }}</p>
+      {% endif %}
       {% endif %}
     {% endif %}
     {% endif %}
