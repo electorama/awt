@@ -1,4 +1,17 @@
 #!/usr/bin/env python3
+from pathlib import Path
+import sys
+
+try:
+    import abiflib
+except ModuleNotFoundError as exc:
+    if exc.name != "abiflib":
+        raise
+    sibling_abiftool = Path(__file__).resolve().parent.parent / "abiftool"
+    if not (sibling_abiftool / "abiflib" / "__init__.py").is_file():
+        raise
+    sys.path.insert(0, str(sibling_abiftool))
+
 from abiflib import (
     convert_abif_to_jabmod,
     htmltable_pairwise_and_winlosstie as abiflib_htmltable_pairwise_and_winlosstie,
@@ -57,12 +70,10 @@ except ImportError:
 import logging
 
 from markupsafe import escape
-from pathlib import Path
 from pprint import pformat
 import os
 import re
 import socket
-import sys
 import tempfile
 import threading
 import urllib
