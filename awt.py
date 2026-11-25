@@ -37,6 +37,7 @@ from abiflib.util import find_ballot_type
 from abiflib.score_star_tally import STAR_report
 from abiflib.pairwise_tally import winlosstie_dict_from_pairdict
 import argparse
+import hashlib
 from cache_awt import (
     cache_key_from_request,
     cache_file_from_key,
@@ -644,6 +645,32 @@ def abif_catalog_init(extra_dirs=None,
                 f"{catalog_filename} not found in {', '.join(search_dirs)}")
 
 
+def catalog_page_cache_key(catalog_lookup=abif_catalog_init):
+    catalog = Path(catalog_lookup()).resolve()
+    args = sorted(request.args.items(multi=True))
+    if catalog_purge_requested():
+        args = [pair for pair in args if pair[0] != 'action']
+    version = (str(catalog), catalog.stat().st_mtime_ns, args)
+    return request.path + ':catalog:' + hashlib.sha256(repr(version).encode()).hexdigest()
+
+
+def tag_catalog_page_cache_key():
+    from src.bifhub import abif_catalog_init as tag_catalog_lookup
+    return catalog_page_cache_key(tag_catalog_lookup)
+
+
+def catalog_purge_requested():
+    return request.args.get('action') == 'purge'
+
+
+def purge_catalog_page(make_key):
+    cache.delete(make_key())
+    args = request.args.to_dict(flat=False)
+    args.pop('action', None)
+    args.update(request.view_args or {})
+    return redirect(url_for(request.endpoint, **args))
+
+
 def build_election_list():
     '''Load the list of elections from abif_list.yml'''
     yampath = abif_catalog_init()
@@ -750,24 +777,12 @@ def edit_interface():
 
 
 @app.route('/tag', methods=['GET'])
-@cache.cached(timeout=AWT_DEFAULT_CACHE_TIMEOUT, query_string=True)
+@cache.cached(timeout=AWT_DEFAULT_CACHE_TIMEOUT, key_prefix=tag_catalog_page_cache_key,
+              unless=catalog_purge_requested)
 def list_all_tags():
     """Show an index of all tags, alphabetically, with counts"""
-    # --- Cache purge support via ?action=purge ---
-    if request.args.get('action') == 'purge':
-        args = request.args.to_dict()
-        args.pop('action', None)
-        canonical_path = request.path
-        cache_dir = app.config.get('CACHE_DIR')
-        logging.getLogger('awt.cache').info(
-            f"[DEBUG] Entering purge logic for path: {canonical_path}")
-        from cache_awt import purge_cache_entries_by_path
-        purge_cache_entries_by_path(cache, canonical_path, cache_dir)
-        # Note: result_cache persists across individual election purges
-        # Use --cache-purge to clear all result cache entries
-        # Redirect to same URL without ?action=purge
-        return redirect(url_for(request.endpoint, **args))
-
+    if catalog_purge_requested():
+        return purge_catalog_page(tag_catalog_page_cache_key)
     msgs = {}
     webenv = WebEnv.wenvDict()
     WebEnv.sync_web_env()
@@ -799,24 +814,12 @@ def list_all_tags():
 
 
 @app.route('/tag/<tag>', methods=['GET'])
-@cache.cached(timeout=AWT_DEFAULT_CACHE_TIMEOUT, query_string=True)
+@cache.cached(timeout=AWT_DEFAULT_CACHE_TIMEOUT, key_prefix=tag_catalog_page_cache_key,
+              unless=catalog_purge_requested)
 def list_elections(tag=None):
     """Show list of elections filtered by tag"""
-    # --- Cache purge support via ?action=purge ---
-    if request.args.get('action') == 'purge':
-        args = request.args.to_dict()
-        args.pop('action', None)
-        canonical_path = request.path
-        cache_dir = app.config.get('CACHE_DIR')
-        logging.getLogger('awt.cache').info(
-            f"[DEBUG] Entering purge logic for path: {canonical_path}")
-        from cache_awt import purge_cache_entries_by_path
-        purge_cache_entries_by_path(cache, canonical_path, cache_dir)
-        # Note: result_cache persists across individual election purges
-        # Use --cache-purge to clear all result cache entries
-        # Redirect to same URL without ?action=purge
-        return redirect(url_for(request.endpoint, **args))
-
+    if catalog_purge_requested():
+        return purge_catalog_page(tag_catalog_page_cache_key)
     msgs = {}
     webenv = WebEnv.wenvDict()
     WebEnv.sync_web_env()
@@ -921,21 +924,11 @@ def awt_get(toppage=None, tag=None):
 
 # Route for '/browse' - election discovery with tag browser
 @app.route('/browse', methods=['GET'])
-@cache.cached(timeout=AWT_DEFAULT_CACHE_TIMEOUT, query_string=True)
+@cache.cached(timeout=AWT_DEFAULT_CACHE_TIMEOUT, key_prefix=catalog_page_cache_key,
+              unless=catalog_purge_requested)
 def browse_elections():
-    # --- Cache purge support via ?action=purge ---
-    if request.args.get('action') == 'purge':
-        args = request.args.to_dict()
-        args.pop('action', None)
-        canonical_path = request.path
-        cache_dir = app.config.get('CACHE_DIR')
-        logging.getLogger('awt.cache').info(
-            f"[DEBUG] Entering purge logic for path: {canonical_path}")
-        purge_cache_entries_by_path(cache, canonical_path, cache_dir)
-        # Note: result_cache persists across individual election purges
-        # Use --cache-purge to clear all result cache entries
-        # Redirect to same URL without ?action=purge
-        return redirect(url_for(request.endpoint, **args))
+    if catalog_purge_requested():
+        return purge_catalog_page(catalog_page_cache_key)
     msgs = {}
     webenv = WebEnv.wenvDict()
     WebEnv.sync_web_env()
@@ -959,22 +952,11 @@ def browse_elections():
 
 
 @app.route('/id', methods=['GET'])
-@cache.cached(timeout=AWT_DEFAULT_CACHE_TIMEOUT, query_string=True)
+@cache.cached(timeout=AWT_DEFAULT_CACHE_TIMEOUT, key_prefix=catalog_page_cache_key,
+              unless=catalog_purge_requested)
 def id_no_identifier():
-    # --- Cache purge support via ?action=purge ---
-    if request.args.get('action') == 'purge':
-        args = request.args.to_dict()
-        args.pop('action', None)
-        canonical_path = request.path
-        cache_dir = app.config.get('CACHE_DIR')
-        logging.getLogger('awt.cache').info(
-            f"[DEBUG] Entering purge logic for path: {canonical_path}")
-        from cache_awt import purge_cache_entries_by_path
-        purge_cache_entries_by_path(cache, canonical_path, cache_dir)
-        # Note: result_cache persists across individual election purges
-        # Use --cache-purge to clear all result cache entries
-        # Redirect to same URL without ?action=purge
-        return redirect(url_for(request.endpoint, **args))
+    if catalog_purge_requested():
+        return purge_catalog_page(catalog_page_cache_key)
     msgs = {}
     webenv = WebEnv.wenvDict()
     WebEnv.sync_web_env()
