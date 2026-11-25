@@ -57,10 +57,26 @@
             </label>
           </div>
           <div style="margin-left: 1.5em;">
+            {% set graphviz_missing = graphviz_unavailable() %}
             <label>
-              <input type="checkbox" id="include_dotsvg" name="include_dotsvg" value="yes" {% if result_types is defined and 'dot' in result_types %}checked{% endif %} {% if not (result_types is defined and 'wlt' in result_types) %}disabled{% endif %}>
+              <input type="checkbox" id="include_dotsvg" name="include_dotsvg" value="yes"
+                {% if graphviz_missing %}disabled data-unavailable aria-describedby="dotsvg-unavailable"
+                {% else %}
+                  {% if result_types is defined and 'dot' in result_types %}checked{% endif %}
+                  {% if not (result_types is defined and 'wlt' in result_types) %}disabled{% endif %}
+                {% endif %}>
               pairwise tournament diagram?
             </label>
+            {% if graphviz_missing %}
+            <div id="dotsvg-unavailable">
+              Pairwise diagram unavailable on this server.
+              {% if graphviz_missing == 'python-package' %}
+              Server setup: <code>python -m pip install graphviz</code>.
+              {% else %}
+              Server setup: install Graphviz and make sure <code>dot</code> is on the server’s <code>PATH</code>.
+              {% endif %}
+            </div>
+            {% endif %}
           </div>
         </fieldset>
       </div>

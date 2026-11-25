@@ -48,7 +48,7 @@ from cache_awt import (
     DEFAULT_REQUEST_LOG_DB,
 )
 import conduits
-from conduits import PairwiseDiagramUnavailable, copecount_diagram
+from conduits import PairwiseDiagramUnavailable, copecount_diagram, graphviz_unavailable
 from src.server_util import RouteProfiler
 from dotenv import load_dotenv
 from flask import Flask, render_template, request, redirect, send_from_directory, url_for, Response
@@ -620,6 +620,9 @@ def handle_pairwise_diagram_unavailable(exc):
     ), 503, {'Cache-Control': 'no-store'}
 
 
+app.add_template_global(graphviz_unavailable)
+
+
 def abif_catalog_init(extra_dirs=None,
                       catalog_filename="abif_list.yml"):
     global ABIF_CATALOG, AWT_DIR
@@ -1025,6 +1028,7 @@ def get_by_id(identifier, resulttype=None):
     # Responses with a third tuple item carry no-store headers.
 
     @cache.cached(timeout=AWT_DEFAULT_CACHE_TIMEOUT, query_string=True,
+                  unless=graphviz_unavailable,
                   response_filter=lambda response: len(response) == 2)
     def cached_get_by_id(identifier, resulttype=None):
         webenv = WebEnv.wenvDict()

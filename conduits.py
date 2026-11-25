@@ -23,11 +23,21 @@ from abiflib.approval_tally import (
 from html_util import generate_candidate_colors
 
 from dataclasses import dataclass, field
+from importlib.util import find_spec
+from shutil import which
 from typing import Dict, Any
 
 
 class PairwiseDiagramUnavailable(Exception):
     """A required Graphviz component is unavailable."""
+
+
+def graphviz_unavailable():
+    if find_spec('graphviz') is None:
+        return 'python-package'
+    if which('dot') is None:
+        return 'dot-executable'
+    return None
 
 
 def copecount_diagram(copecount, outformat='svg'):

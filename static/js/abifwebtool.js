@@ -288,7 +288,7 @@ window.addEventListener('popstate', function(e) {
 function initDependentCheckbox(parentId, childId) {
   const parent = document.getElementById(parentId);
   const child = document.getElementById(childId);
-  if (!parent || !child) return;
+  if (!parent || !child || child.hasAttribute('data-unavailable')) return;
   const update = () => {
     if (!parent.checked) {
       // Uncheck and disable child when parent is off
