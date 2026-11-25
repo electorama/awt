@@ -39,11 +39,8 @@ from abiflib.pairwise_tally import winlosstie_dict_from_pairdict
 import argparse
 import hashlib
 from cache_awt import (
-    cache_key_from_request,
-    cache_file_from_key,
     log_cache_hit,
     monkeypatch_cache_get,
-    purge_cache_entry,
     purge_cache_entries_by_path,
     enable_sqlite_request_log,
     enable_cache_indexing,
@@ -743,19 +740,16 @@ def get_all_tags_in_election_list(election_list):
 
 
 @app.route('/')
-@cache.cached(timeout=AWT_DEFAULT_CACHE_TIMEOUT, query_string=True)
+@cache.cached(timeout=AWT_DEFAULT_CACHE_TIMEOUT, key_prefix=tag_catalog_page_cache_key,
+              unless=catalog_purge_requested)
 def homepage():
     """Homepage route using homepage-snippet.html"""
+    if catalog_purge_requested():
+        return purge_catalog_page(tag_catalog_page_cache_key)
+
     msgs = {}
     webenv = WebEnv.wenvDict()
     WebEnv.sync_web_env()
-
-    # Handle cache purge
-    if 'purge' in request.args:
-        cache_key = cache_key_from_request(request)
-        cache_file = cache_file_from_key(cache_key)
-        purge_cache_entry(cache_key, cache_file)
-        msgs['purge_message'] = f"Purged cache entry for homepage"
 
     msgs['pagetitle'] = f"{webenv['statusStr']}ABIF Web Tool (awt)"
     msgs['og_description'] = "The ABIF Web Tool (awt) is an online tool for analyzing elections using multiple voting methods including IRV/RCV, Approval, STAR, and Condorcet/Copeland. ABIF is the \"Aggregated Ballot Information Format\", which is a reasonably simple way to express election results, whether those elections were conducted with ranked (ordinal) ballots, rated (cardinal) ballots, or just a list of checkboxes next to the candidates (as done with plurality and approval elections)."
