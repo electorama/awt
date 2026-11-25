@@ -938,9 +938,14 @@ def browse_elections():
     webenv = WebEnv.wenvDict()
     WebEnv.sync_web_env()
     election_list = build_election_list()
+    election_years = sorted({
+        tag for entry in election_list for tag in entry['taglist']
+        if re.fullmatch(r'[0-9]{4}', tag)
+    }, reverse=True)
     return render_template('browse-index.html',
                            msgs=msgs,
                            webenv=webenv,
+                           election_years=election_years,
                            election_list=election_list
                            ), 200
 
