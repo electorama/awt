@@ -2981,3 +2981,40 @@
   title: NYC 2025 Primary REP Council Member District 51
   desc: 2025 NYC Primary Election - REP Council Member District 51
   tags: nyc, 2025, actual, NY, NYC-2025, NYC_NY, primary_election, RCV
+
+# --- San Francisco 2026 ranked-choice contests ---
+- filename: localabif/california/sf2026-assessor-recorder.abif
+  id: sf2026-assessor-recorder
+  title: ASSESSOR-RECORDER
+  tags: 2026, sf2026, actual, CA, USA, government
+  desc: Derived from SF Elections November 3, 2026 cast vote records.
+- filename: localabif/california/sf2026-public-defender.abif
+  id: sf2026-public-defender
+  title: PUBLIC DEFENDER
+  tags: 2026, sf2026, actual, CA, USA, government
+  desc: Derived from SF Elections November 3, 2026 cast vote records.
+- filename: localabif/california/sf2026-member-board-of-supervisors-district-2.abif
+  id: sf2026-member-board-of-supervisors-district-2
+  title: MEMBER, BOARD OF SUPERVISORS, DISTRICT 2
+  tags: 2026, sf2026, actual, CA, USA, government
+  desc: Derived from SF Elections November 3, 2026 cast vote records.
+- filename: localabif/california/sf2026-member-board-of-supervisors-district-4.abif
+  id: sf2026-member-board-of-supervisors-district-4
+  title: MEMBER, BOARD OF SUPERVISORS, DISTRICT 4
+  tags: 2026, sf2026, actual, CA, USA, government
+  desc: Derived from SF Elections November 3, 2026 cast vote records.
+- filename: localabif/california/sf2026-member-board-of-supervisors-district-6.abif
+  id: sf2026-member-board-of-supervisors-district-6
+  title: MEMBER, BOARD OF SUPERVISORS, DISTRICT 6
+  tags: 2026, sf2026, actual, CA, USA, government
+  desc: Derived from SF Elections November 3, 2026 cast vote records.
+- filename: localabif/california/sf2026-member-board-of-supervisors-district-8.abif
+  id: sf2026-member-board-of-supervisors-district-8
+  title: MEMBER, BOARD OF SUPERVISORS, DISTRICT 8
+  tags: 2026, sf2026, actual, CA, USA, government
+  desc: Derived from SF Elections November 3, 2026 cast vote records.
+- filename: localabif/california/sf2026-member-board-of-supervisors-district-10.abif
+  id: sf2026-member-board-of-supervisors-district-10
+  title: MEMBER, BOARD OF SUPERVISORS, DISTRICT 10
+  tags: 2026, sf2026, actual, CA, USA, government
+  desc: Derived from SF Elections November 3, 2026 cast vote records.
