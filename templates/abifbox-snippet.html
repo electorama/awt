@@ -69,12 +69,9 @@
             </label>
             {% if graphviz_missing %}
             <div id="dotsvg-unavailable">
-              Pairwise diagram unavailable on this server.
-              {% if graphviz_missing == 'python-package' %}
-              Server setup: <code>python -m pip install graphviz</code>.
-              {% else %}
-              Server setup: install Graphviz and make sure <code>dot</code> is on the server’s <code>PATH</code>.
-              {% endif %}
+              Pairwise diagram unavailable on this server.  Ask your server
+              administrator to install the <code>python3-graphviz</code> package
+              and ensure that <code>dot</code> is in the server path.
             </div>
             {% endif %}
           </div>
