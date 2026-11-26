@@ -3018,3 +3018,385 @@
   title: MEMBER, BOARD OF SUPERVISORS, DISTRICT 10
   tags: 2026, sf2026, actual, SF, CA, USA, government
   desc: Derived from SF Elections November 3, 2026 cast vote records.
+
+# --- Alaska 2026 general election contests ---
+- filename: localabif/alaska/2026-11-03/alaska-2026-us-senate.abif
+  id: alaska-2026-us-senate
+  title: U.S. Senator
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-us-house.abif
+  id: alaska-2026-us-house
+  title: U.S. Representative
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-governor-lieutenant-governor.abif
+  id: alaska-2026-governor-lieutenant-governor
+  title: Governor / Lieutenant Governor
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-senate-district-a.abif
+  id: alaska-2026-senate-district-a
+  title: Senate District A
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-senate-district-c.abif
+  id: alaska-2026-senate-district-c
+  title: Senate District C
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-senate-district-e.abif
+  id: alaska-2026-senate-district-e
+  title: Senate District E
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-senate-district-g.abif
+  id: alaska-2026-senate-district-g
+  title: Senate District G
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-senate-district-i.abif
+  id: alaska-2026-senate-district-i
+  title: Senate District I
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-senate-district-k.abif
+  id: alaska-2026-senate-district-k
+  title: Senate District K
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-senate-district-m.abif
+  id: alaska-2026-senate-district-m
+  title: Senate District M
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-senate-district-o.abif
+  id: alaska-2026-senate-district-o
+  title: Senate District O
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-senate-district-q.abif
+  id: alaska-2026-senate-district-q
+  title: Senate District Q
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-senate-district-s.abif
+  id: alaska-2026-senate-district-s
+  title: Senate District S
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-1.abif
+  id: alaska-2026-house-district-1
+  title: House District 1
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-2.abif
+  id: alaska-2026-house-district-2
+  title: House District 2
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-3.abif
+  id: alaska-2026-house-district-3
+  title: House District 3
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-4.abif
+  id: alaska-2026-house-district-4
+  title: House District 4
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-5.abif
+  id: alaska-2026-house-district-5
+  title: House District 5
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-6.abif
+  id: alaska-2026-house-district-6
+  title: House District 6
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-7.abif
+  id: alaska-2026-house-district-7
+  title: House District 7
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-8.abif
+  id: alaska-2026-house-district-8
+  title: House District 8
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-9.abif
+  id: alaska-2026-house-district-9
+  title: House District 9
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-10.abif
+  id: alaska-2026-house-district-10
+  title: House District 10
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-11.abif
+  id: alaska-2026-house-district-11
+  title: House District 11
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-12.abif
+  id: alaska-2026-house-district-12
+  title: House District 12
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-13.abif
+  id: alaska-2026-house-district-13
+  title: House District 13
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-14.abif
+  id: alaska-2026-house-district-14
+  title: House District 14
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-15.abif
+  id: alaska-2026-house-district-15
+  title: House District 15
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-16.abif
+  id: alaska-2026-house-district-16
+  title: House District 16
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-17.abif
+  id: alaska-2026-house-district-17
+  title: House District 17
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-18.abif
+  id: alaska-2026-house-district-18
+  title: House District 18
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-19.abif
+  id: alaska-2026-house-district-19
+  title: House District 19
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-20.abif
+  id: alaska-2026-house-district-20
+  title: House District 20
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-21.abif
+  id: alaska-2026-house-district-21
+  title: House District 21
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-22.abif
+  id: alaska-2026-house-district-22
+  title: House District 22
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-23.abif
+  id: alaska-2026-house-district-23
+  title: House District 23
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-24.abif
+  id: alaska-2026-house-district-24
+  title: House District 24
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-25.abif
+  id: alaska-2026-house-district-25
+  title: House District 25
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-26.abif
+  id: alaska-2026-house-district-26
+  title: House District 26
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-27.abif
+  id: alaska-2026-house-district-27
+  title: House District 27
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-28.abif
+  id: alaska-2026-house-district-28
+  title: House District 28
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-29.abif
+  id: alaska-2026-house-district-29
+  title: House District 29
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-30.abif
+  id: alaska-2026-house-district-30
+  title: House District 30
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-31.abif
+  id: alaska-2026-house-district-31
+  title: House District 31
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-32.abif
+  id: alaska-2026-house-district-32
+  title: House District 32
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-33.abif
+  id: alaska-2026-house-district-33
+  title: House District 33
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-34.abif
+  id: alaska-2026-house-district-34
+  title: House District 34
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-35.abif
+  id: alaska-2026-house-district-35
+  title: House District 35
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-36.abif
+  id: alaska-2026-house-district-36
+  title: House District 36
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-37.abif
+  id: alaska-2026-house-district-37
+  title: House District 37
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-38.abif
+  id: alaska-2026-house-district-38
+  title: House District 38
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-39.abif
+  id: alaska-2026-house-district-39
+  title: House District 39
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-house-district-40.abif
+  id: alaska-2026-house-district-40
+  title: House District 40
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-bm-2-24eseg.abif
+  id: alaska-2026-bm-2-24eseg
+  title: BM#2 24ESEG
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-bm-3-25uscv.abif
+  id: alaska-2026-bm-3-25uscv
+  title: BM#3 25USCV
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-supreme-court-pate.abif
+  id: alaska-2026-supreme-court-pate
+  title: Supreme Court - Pate
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-superior-court-jd1-carpeneti.abif
+  id: alaska-2026-superior-court-jd1-carpeneti
+  title: Superior Court JD1 - Carpeneti
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-superior-court-jd1-doty.abif
+  id: alaska-2026-superior-court-jd1-doty
+  title: Superior Court JD1 - Doty
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-superior-court-jd1-lybrand.abif
+  id: alaska-2026-superior-court-jd1-lybrand
+  title: Superior Court JD1 - Lybrand
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-superior-court-jd2-roghair.abif
+  id: alaska-2026-superior-court-jd2-roghair
+  title: Superior Court JD2 - Roghair
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-superior-court-jd3-hartz.abif
+  id: alaska-2026-superior-court-jd3-hartz
+  title: Superior Court JD3 - Hartz
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-superior-court-jd3-lamoureux.abif
+  id: alaska-2026-superior-court-jd3-lamoureux
+  title: Superior Court JD3 - Lamoureux
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-superior-court-jd3-lawson.abif
+  id: alaska-2026-superior-court-jd3-lawson
+  title: Superior Court JD3 - Lawson
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-superior-court-jd3-mckenna.abif
+  id: alaska-2026-superior-court-jd3-mckenna
+  title: Superior Court JD3 - McKenna
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-superior-court-jd3-nesbett.abif
+  id: alaska-2026-superior-court-jd3-nesbett
+  title: Superior Court JD3 - Nesbett
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-superior-court-jd3-rankin.abif
+  id: alaska-2026-superior-court-jd3-rankin
+  title: Superior Court JD3 - Rankin
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-superior-court-jd3-reigh.abif
+  id: alaska-2026-superior-court-jd3-reigh
+  title: Superior Court JD3 - Reigh
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-superior-court-jd3-wheeles.abif
+  id: alaska-2026-superior-court-jd3-wheeles
+  title: Superior Court JD3 - Wheeles
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-superior-court-jd3-woodman.abif
+  id: alaska-2026-superior-court-jd3-woodman
+  title: Superior Court JD3 - Woodman
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-district-court-jd3-darnall.abif
+  id: alaska-2026-district-court-jd3-darnall
+  title: District Court JD3 - Darnall
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-district-court-jd3-fallon.abif
+  id: alaska-2026-district-court-jd3-fallon
+  title: District Court JD3 - Fallon
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-district-court-jd3-traini.abif
+  id: alaska-2026-district-court-jd3-traini
+  title: District Court JD3 - Traini
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-superior-court-jd4-peters.abif
+  id: alaska-2026-superior-court-jd4-peters
+  title: Superior Court JD4 - Peters
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-superior-court-jd4-schwalm.abif
+  id: alaska-2026-superior-court-jd4-schwalm
+  title: Superior Court JD4 - Schwalm
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-superior-court-jd4-welch.abif
+  id: alaska-2026-superior-court-jd4-welch
+  title: Superior Court JD4 - Welch
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
+- filename: localabif/alaska/2026-11-03/alaska-2026-district-court-jd4-seekins.abif
+  id: alaska-2026-district-court-jd4-seekins
+  title: District Court JD4 - Seekins
+  tags: 2026, Alaska-2026, actual, AK, USA, government
+  desc: Derived from Alaska Division of Elections November 3, 2026 cast vote records.
