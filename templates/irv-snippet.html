@@ -125,7 +125,14 @@
       <li>Runner-up: <span class="color-box" style="background-color: {{ colordict[irv_result['runner_up']] | default('#ccc') }};"></span>{{ IRV_candnames[irv_result['runner_up']] if IRV_candnames and irv_result['runner_up'] in IRV_candnames else irv_result['runner_up'] }} with {{ "{:,}".format(irv_result['runner_up_votes']) }} votes ({{ "%.1f"|format(irv_result['runner_up_percentage']) }}%) in final round</li>
     {% endif %}
 
-    <li>Exhausted ballots in final round: {{ "{:,}".format(irv_result['final_round_exhausted']) }} ({{ "%.1f"|format(irv_result['final_round_exhausted_percentage']) }}%)</li>
+    {% if 'blank_ballots' in irv_result %}
+      {% set blank_ballots = irv_result['blank_ballots'] %}
+      <li>Blank ballots: {{ "{:,}".format(blank_ballots) }} ({{ "%.1f"|format((blank_ballots / startingqty * 100) if startingqty else 0) }}%)</li>
+      {% if irv_result['overvote_ballots'] > 0 %}
+        <li>Overvotes: {{ "{:,}".format(irv_result['overvote_ballots']) }} ({{ "%.1f"|format((irv_result['overvote_ballots'] / startingqty * 100) if startingqty else 0) }}%)</li>
+      {% endif %}
+    {% endif %}
+    <li>{{ "Exhausted ballots in final round" if 'blank_ballots' in irv_result else "Ballots not counted in final round" }}: {{ "{:,}".format(irv_result['final_round_exhausted']) }} ({{ "%.1f"|format(irv_result['final_round_exhausted_percentage']) }}%)</li>
     <li>Number of rounds: {{ irv_result['num_rounds'] }}</li>
     <li>Ballots counted in final round: {{ "{:,}".format(irv_result['final_round_counted']) }} ({{ "%.1f"|format(irv_result['final_round_counted_percentage']) }}%)</li>
     <li>Majority of ballots: {{ "{:,}".format(irv_result['majority_threshold']) }} ({{ "%.1f"|format(irv_result['majority_threshold_percentage']) }}%)</li>
@@ -144,10 +151,14 @@
       {% set round = IRV_dict['roundmeta'][i] %}
       <td><b>Overview</b>:<br>
         {% set threshold=round['countedqty'] // 2 + 1 %}
-        <small>Active ballots: {{ "{:,}".format(round['startingqty']) }}
+        <small>Ballots at start of round: {{ "{:,}".format(round['startingqty']) }}
           ({{ "%.1f"|format((round['startingqty'] / startingqty * 100) if startingqty else 0) }}%)<br/>
           <br/>
-          Exhausted ballots:
+          {% if 'blankqty' in round %}
+          Blank ballots: {{ "{:,}".format(round['blankqty']) }}
+                ({{ "%.1f"|format((round['blankqty'] / startingqty * 100) if startingqty else 0) }}%)<br/>
+          {% endif %}
+          {{ "Exhausted ballots" if 'blankqty' in round else "Blank or exhausted ballots" }}:
                 {{ "{:,}".format(round['exhaustedqty']) }}
                 ({{ "%.1f"|format((round['exhaustedqty'] / startingqty * 100) if startingqty else 0) }}%)<br/>
           {% if round['overvoteqty'] > 0 %}

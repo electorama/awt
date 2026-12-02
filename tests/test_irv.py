@@ -6,6 +6,7 @@ Uses Flask test client to simulate POST request with IRV data.
 
 from awt import app, cache
 import json
+from bs4 import BeautifulSoup
 
 def test_next_choices():
     """Test the next choices feature with a simple IRV example."""
@@ -67,6 +68,24 @@ Wright:6''',
     else:
         print(f"✗ FAILED: HTTP {response.status_code}")
         print("Response:", response.data.decode('utf-8')[:200])
+
+
+def test_irv_shows_blank_exhausted_and_overvoted_ballots_separately():
+    client = app.test_client()
+    response = client.post('/awt', data={
+        'abifinput': '{ballot_type: "ranked"}\n4:A\n3:B\n1:C\n2:A=B\n3:\n',
+        'include_IRV': 'yes',
+    })
+
+    assert response.status_code == 200
+    soup = BeautifulSoup(response.get_data(as_text=True), 'html.parser')
+    text = ' '.join(soup.get_text(' ', strip=True).split())
+    assert text.count('Blank ballots: 3 (23.1%)') == 3
+    assert 'Exhausted ballots in final round: 1 (7.7%)' in text
+    assert 'Exhausted ballots: 0 (0.0%)' in text
+    assert 'Exhausted ballots: 1 (7.7%)' in text
+    assert 'Overvotes: 2 (15.4%)' in text
+
 
 if __name__ == "__main__":
     test_next_choices()
